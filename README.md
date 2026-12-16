@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Automotive Recall Data Engineering & Analytics Platform
 
 An end-to-end **Medallion Data Engineering Platform** built on US NHTSA vehicle recall data using **Python, PostgreSQL, Apache Kafka, MinIO, DuckDB, dbt, Prefect, Prometheus, Grafana, Streamlit, Plotly, Docker, and GitHub Actions**.
@@ -134,3 +135,6 @@ Detailed technical architecture, data flow diagrams (DFD), end-to-end pipeline s
    .\venv\Scripts\python.exe -m app.clean_silver
    .\venv\Scripts\python.exe -m app.verify_silver
    ```
+=======
+# Recall-record-project
+>>>>>>> 1a7c940f2830c1df7d3c6dedece0e2757f7c8e1b
