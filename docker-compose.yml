@@ -1,0 +1,307 @@
+
+name: infrastructure
+
+services:
+
+  python-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-app
+    restart: no
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: appdb
+      DATABASE_USER: appuser
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-appdev}
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-appminio}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-appminiodev}
+      MINIO_BUCKET: lakehouse
+      MINIO_SECURE: "false"
+
+    volumes:
+      - ./app:/app/app
+      - ./duckDB:/app/duckDB
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+    networks:
+      - app-network
+
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-appdev}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d appdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - app-network
+
+
+  kafka:
+    image: apache/kafka:4.1.1
+    container_name: kafka-broker
+    restart: unless-stopped
+
+    ports:
+      - "29092:29092"
+
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+    networks:
+      - app-network
+
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      DYNAMIC_CONFIG_ENABLED: "false"
+      KAFKA_CLUSTERS_0_NAME: my-kafka-cluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+    networks:
+      - app-network
+
+
+  minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    container_name: minio-storage
+    restart: unless-stopped
+
+    command: server /data --console-address ":9001"
+
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-appminio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-appminiodev}
+
+    volumes:
+      - minio_data:/data
+
+    healthcheck:
+      test: ["CMD", "silo", "healthcheck", "ready"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - app-network
+
+
+  minio-init:
+    image: docker.io/pgsty/mc:RELEASE.2026-11-12T00-00-00Z
+    container_name: minio-init
+    restart: "no"
+
+    depends_on:
+      minio:
+        condition: service_healthy
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-appminio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-appminiodev}
+
+    entrypoint: ["/bin/sh", "-c"]
+
+    command:
+      - |
+        mc alias set minio http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}" &&
+        mc mb --ignore-existing minio/lakehouse &&
+        echo "Lakehouse bucket initialized successfully"
+
+    networks:
+      - app-network
+
+
+  metrics-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recall-metrics-api
+    command: ["python", "-m", "uvicorn", "monitoring.metrics_api:app", "--host", "0.0.0.0", "--port", "9091"]
+    restart: unless-stopped
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: appdb
+      DATABASE_USER: appuser
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-appdev}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-appminio}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-appminiodev}
+      MINIO_BUCKET: lakehouse
+      DUCKDB_PATH: /app/duckDB
+    volumes:
+      - ./duckDB:/app/duckDB
+    ports:
+      - "9091:9091"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: recall-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      metrics-api:
+        condition: service_healthy
+    networks:
+      - app-network
+
+
+  grafana:
+    image: grafana/grafana:12.2.0
+    container_name: recall-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      prometheus:
+        condition: service_started
+    networks:
+      - app-network
+
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recall-dashboard
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - dashboards/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    restart: unless-stopped
+    environment:
+      DUCKDB_PATH: /app/duckDB
+    volumes:
+      - ./duckDB:/app/duckDB:ro
+    ports:
+      - "8501:8501"
+    depends_on:
+      metrics-api:
+        condition: service_healthy
+    networks:
+      - app-network
+
+
+volumes:
+  postgres_data:
+  kafka_data:
+  minio_data:
+  grafana_data:
+
+
+networks:
+  app-network:
+    driver: bridge

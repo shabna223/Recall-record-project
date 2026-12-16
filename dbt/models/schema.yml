@@ -1,0 +1,97 @@
+version: 2
+
+sources:
+  - name: recall
+    description: Persistent analytical tables created by the existing Silver pipeline.
+    schema: main
+    tables:
+      - name: silver_recall_records
+        description: Deduplicated, validated Silver recall records.
+
+models:
+  - name: stg_silver_recalls
+    description: Clean, typed staging view over silver_recall_records.
+    columns:
+      - name: recall_key
+        tests:
+          - unique
+          - not_null
+      - name: campaign_number
+        tests:
+          - not_null
+      - name: manufacturer_name
+        tests:
+          - not_null
+      - name: manufacturer_source
+        tests:
+          - not_null
+      - name: model
+        tests:
+          - not_null
+      - name: model_year
+        tests:
+          - not_null
+
+  - name: dim_manufacturer
+    columns:
+      - name: manufacturer_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_vehicle
+    columns:
+      - name: vehicle_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_recall_component
+    columns:
+      - name: component_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_vehicle_recalls
+    description: Recall fact at campaign, make, model, model year, and component grain.
+    columns:
+      - name: recall_key
+        tests:
+          - unique
+          - not_null
+      - name: manufacturer_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_manufacturer')
+                field: manufacturer_key
+      - name: vehicle_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vehicle')
+                field: vehicle_key
+      - name: component_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_recall_component')
+                field: component_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key

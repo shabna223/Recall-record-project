@@ -1,0 +1,60 @@
+{
+  "title": "Recall Pipeline Health",
+  "uid": "recall-pipeline-health",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest Pipeline Success",
+      "type": "stat",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "recall_pipeline_success", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "Bronze / Silver / Gold Records",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 18, "x": 6, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "recall_bronze_record_count", "legendFormat": "Bronze", "refId": "A"},
+        {"expr": "recall_silver_record_count", "legendFormat": "Silver", "refId": "B"},
+        {"expr": "recall_gold_record_count", "legendFormat": "Gold", "refId": "C"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Kafka Consumer Lag",
+      "type": "stat",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 5},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "recall_kafka_consumer_lag", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "title": "Data Quality and Freshness",
+      "type": "stat",
+      "gridPos": {"h": 5, "w": 12, "x": 6, "y": 5},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "recall_data_quality_pass_percentage", "legendFormat": "Quality Pass %", "refId": "A"},
+        {"expr": "recall_data_freshness_seconds", "legendFormat": "Freshness Seconds", "refId": "B"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Rejected and Duplicate Records",
+      "type": "timeseries",
+      "gridPos": {"h": 7, "w": 12, "x": 12, "y": 5},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "recall_rejected_record_count", "legendFormat": "Rejected", "refId": "A"},
+        {"expr": "recall_duplicate_record_count", "legendFormat": "Duplicates", "refId": "B"}
+      ]
+    }
+  ]
+}

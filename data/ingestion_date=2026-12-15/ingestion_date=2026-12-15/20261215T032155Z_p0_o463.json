@@ -1,0 +1,38 @@
+{
+  "Count": 2,
+  "Message": "Results returned successfully",
+  "results": [
+    {
+      "Manufacturer": "FOUR WINDS INTERNATIONAL",
+      "NHTSACampaignNumber": "10V026000",
+      "parkIt": false,
+      "parkOutSide": false,
+      "overTheAirUpdate": false,
+      "ReportReceivedDate": "28/01/2010",
+      "Component": "SERVICE BRAKES, HYDRAULIC:PEDALS AND LINKAGES",
+      "Summary": "FOUR WINDS IS RECALLING CERTAIN MODEL YEAR 2008 AND 2009 PRESIDIO, MODEL YEAR 2007-2010 MANDALAY, AND MODEL YEAR 2010 MONTECITO MOTORHOMES BUILT BETWEEN OCTOBER 5, 2004 AND NOVEMBER 25, 2009 ON FREIGHTLINER CHASSIS MANUFACTURED BETWEEN MAY 2007 AND NOVEMBER 2009 WITH KONGSBERG POWER PRODUCTS SYSTEMS ADJUSTABLE BRAKE PEDALS.  THE DRIVE PIN WHICH SECURES THE BRAKE PEDAL ARM TO THE BALANCE OF THE ASSEMBLY MAY BECOME DISENGAGED, THIS MAY CAUSE A REDUCTION IN VEHICLE BRAKING AND/OR CAUSE THE BRAKE PEDAL TO MOVE OUT OF POSITION AND INTERFERE WITH THROTTLE PEDAL FUNCTION.",
+      "Consequence": "A REDUCTION IN BRAKING OR INTERFERENCE WITH THE THROTTLE PEDAL COULD RESULT IN A VEHICLE CRASH.",
+      "Remedy": "DAIMLER TRUCKS, THE PARENT COMPANY OF FREIGHTLINER, HAS INDICATED THAT THEY ARE CONDUCTING THE OWNERS' NOTIFICATION AND WILL BE ADMINISTERING THIS RECALL CAMPAIGN PLEASE SEE DAIMLER'S DEFECT REPORT 09V-461.  DEALERS WILL RECEIVE KITS AND WILL INSPECT AND INSTALL A C-CLAMP ON THE ADJUSTABLE BRAKE PEDAL.  THIS SERVICE WILL BE PERFORMED FREE OF CHARGE.  OWNERS MAY CONTACT DAIMLER TRUCKS WARRANTY CLAIMS DEPARTMENT AT 1-800-547-0712.",
+      "Notes": "FOUR WINDS SAFETY RECALL NO. FL569A.  OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> .",
+      "ModelYear": "2010",
+      "Make": "FOUR WINDS",
+      "Model": "MONTECITO"
+    },
+    {
+      "Manufacturer": "Thor Motor Coach",
+      "NHTSACampaignNumber": "20V679000",
+      "parkIt": false,
+      "parkOutSide": false,
+      "overTheAirUpdate": false,
+      "ReportReceivedDate": "04/11/2020",
+      "Component": "ELECTRICAL SYSTEM",
+      "Summary": "Thor Motor Coach (TMC) is recalling certain 2010-2011 Four Winds Montecito 38D, 38E, 40J, 42B, 42C motorhomes, equipped with an Iota ITS-50R transfer switch.   The transfer switch may experience a heat related failure due to being exposed to high electrical loads when used in higher ambient temperatures.",
+      "Consequence": "If the transfer switch continues to be used, it can increase the risk of a fire.",
+      "Remedy": "TMC will notify owners, and dealers will replace the Iota ITS-50R transfer switch with a different brand of switch, free of charge.  The recall began December 29, 2020.  Owners may contact TMC customer service at 1-877-855-2867.  TMC's number for this recall is RC000205.",
+      "Notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.safercar.gov.",
+      "ModelYear": "2010",
+      "Make": "FOUR WINDS",
+      "Model": "MONTECITO"
+    }
+  ]
+}

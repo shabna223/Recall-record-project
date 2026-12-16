@@ -1,0 +1,8 @@
+recall_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'C:/Projects_NeST/Vehicle_recall/duckDB') }}"
+      schema: main
+      threads: 1

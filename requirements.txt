@@ -1,0 +1,38 @@
+# API Integration
+requests
+
+# Kafka Streaming
+kafka-python
+
+# MinIO Object Storage
+minio
+
+# Database Connectivity
+psycopg2-binary
+
+# Data Processing & Parquet
+pandas
+pyarrow
+
+# Analytical Database
+duckdb
+
+# Testing
+pytest
+
+# Gold analytical modelling
+dbt-core
+dbt-duckdb
+
+# Workflow orchestration
+prefect==3.9.8
+
+# Monitoring
+prometheus-client==0.26.0
+
+# Dashboard
+streamlit==1.68.0
+plotly==7.2.0
+
+# CI lint
+ruff==0.17.7

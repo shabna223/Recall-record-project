@@ -1,0 +1,56 @@
+{
+  "Count": 3,
+  "Message": "Results returned successfully",
+  "results": [
+    {
+      "Manufacturer": "KZRV, L.P.",
+      "NHTSACampaignNumber": "17V749000",
+      "parkIt": false,
+      "parkOutSide": false,
+      "overTheAirUpdate": false,
+      "ReportReceivedDate": "21/11/2017",
+      "Component": "EQUIPMENT",
+      "Summary": "KZRV, L.P. (KZRV) is recalling various 2002-2018 recreational trailers equipped with Kidde Plastic-Handle or Push Button 'Pindicator' Fire Extinguishers.  See a list of the affected trailer models at: https://static.nhtsa.gov/odi/rcl/2017/RMISC-17V749-9547.pdf.  These extinguishers may become clogged, preventing the extinguisher from discharging as expected or excessive force may be needed to activate the extinguisher.  Additionally, in certain models, the nozzle may detach from the valve assembly with enough force that it could cause injury and also render the product inoperable.  For a full list of the affected fire extinguisher models visit: https://static.nhtsa.gov/odi/rcl/2017/RMISC-17E062-5427.pdf",
+      "Consequence": "In the event of a fire, if the fire extinguisher does not function properly, it can increase the risk of injury.",
+      "Remedy": "KZRV will notify owners, instructing them to contact Kidde for a replacement fire extinguisher, free of charge.  The recall began on January 15, 2018.  Owners may contact KZRV customer service at 1-800-768-4016 extension 154 or 153, or Kidde customer service toll free at 1-855-262-3540, or online at www.kidde.com and click on \"Product Safety Recall\" for more information.",
+      "Notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.safercar.gov.",
+      "ModelYear": "2009",
+      "Make": "KZRV",
+      "Model": "SPORTSTER"
+    },
+    {
+      "Manufacturer": "KZRV, L.P.",
+      "NHTSACampaignNumber": "11V022000",
+      "parkIt": false,
+      "parkOutSide": false,
+      "overTheAirUpdate": false,
+      "NHTSAActionNumber": "EQ10010",
+      "ReportReceivedDate": "24/01/2011",
+      "Component": "EQUIPMENT:RECREATIONAL VEHICLE/TRAILER",
+      "Summary": "KZRV IS RECALLING CERTAIN TOWABLE TRAVEL TRAILERS EQUIPPED WITH 1200-SERIES NORCOLD REFRIGERATORS.  THE POPULATION OF REFRIGERATORS BEING ADDRESSED CONTAINS EITHER A SENSING ALGORITHM OR THERMAL SWITCH TO SHUT OFF POWER TO THE REFRIGERATOR WHEN HIGH TEMPERATURES ARE DETECTED IN ORDER TO PREVENT A POTENTIAL FIRE.  THE RESPONSE TIMES OF THE SENSOR ALGORITHM AND THERMAL SWITCH DEVICES TO STOP POWER ARE NOT SUFFICIENT.",
+      "Consequence": "THE SENSING ALGORITHM OR THERMAL SWITCH INSTALLED TO SHUT OFF POWER TO THE REFRIGERATOR WHEN HIGH TEMPERATURES ARE DETECTED DUE TO A POSSIBLE HYDROGEN GAS LEAK MAY NOT SHUT OFF IN SUFFICIENT TIME TO PREVENT A FIRE.",
+      "Remedy": "KZRV IS WORKING WITH NORCOLD TO IDENTIFY AND NOTIFY ANY AFFECTED OWNERS.  OWNERS WILL BE INSTRUCTED TO CONTACT NORCOLD DEALERS TO RECEIVE THE REMEDY FREE OF CHARGE.  PLEASE SEE NORCOLD'S DEFECT REPORT 10E-049 FOR ADDITIONAL INFORMATION.  THE SAFETY RECALL BEGAN ON MARCH 3, 2011.  OWNERS MAY CONTACT NORCOLD AT 1-800-767-9101.",
+      "Notes": "OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> .",
+      "ModelYear": "2009",
+      "Make": "KZRV",
+      "Model": "SPORTSTER"
+    },
+    {
+      "Manufacturer": "KZRV, L.P.",
+      "NHTSACampaignNumber": "10V559000",
+      "parkIt": false,
+      "parkOutSide": false,
+      "overTheAirUpdate": false,
+      "NHTSAActionNumber": "EQ10006",
+      "ReportReceivedDate": "12/11/2010",
+      "Component": "EQUIPMENT",
+      "Summary": "KZRV IS RECALLING CERTAIN RECREATIONAL VEHICLES EQUIPPED WITH DIMPLEX ELECTRAFLAME, SYMPHONY, OR OPTIFLAME BRANDED ELECTRIC FIREPLACES, STOVES, AND FIREPLACE INSERTS.  THE PLUG IN REMOTE CONTROL RECEIVER FOR THE FIREPLACE CAN OVERHEAT.",
+      "Consequence": "THIS COULD RESULT IN A FIRE.",
+      "Remedy": "KZRV IS WORKING WITH DIMPLEX AND WILL PROVIDE OWNERS A FREE REPLACEMENT PLUG-IN REMOTE CONTROL KIT.  THE SAFETY RECALL BEGAN ON FEBRUARY 17, 2011.  OWNERS MAY CONTACT DIMPLEX NORTH AMERICA CUSTOMER SERVICE AT 1-888-346-7539.",
+      "Notes": "OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> .",
+      "ModelYear": "2009",
+      "Make": "KZRV",
+      "Model": "SPORTSTER"
+    }
+  ]
+}
