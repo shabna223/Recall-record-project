@@ -8,3 +8,5 @@ dbt/target/
 dbt/logs/
 dbt/dbt_packages/
 monitoring/grafana/data/
+data/FLAT_RCL_POST_2010/FLAT_RCL_POST_2010.txt
+data/market.tsv
